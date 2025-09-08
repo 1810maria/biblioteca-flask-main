@@ -1,0 +1,45 @@
+{% extends "head.html" %}
+{% include "header.html" %}
+
+{% block content %}
+<div class="w-full flex justify-center items-center min-h-screen bg-gradient-to-br from-orange-100 to-orange-200">
+    <section class="bg-white shadow-lg border border-orange-300 p-10 rounded-2xl w-[420px]">
+        
+        
+        <h2 class="text-center text-3xl font-bold text-orange-600"> Acesso à Biblioteca</h2>
+        <p class="text-center text-gray-600 mt-2 text-sm">
+            Entre com seus dados para acessar o sistema.
+        </p>
+
+        
+        <form action="" method="post" class="flex flex-col mt-6">
+            {{ form.csrf_token }}
+            {{ form.hidden_tag() }}
+
+            
+            {{ form.email.label(class="text-orange-600 font-semibold mt-3") }}
+            {{ form.email(class="border rounded-md border-gray-300 mt-1 px-3 py-2 focus:border-orange-500 focus:ring-2 focus:ring-orange-300") }}
+
+            
+            {{ form.senha.label(class="text-orange-600 font-semibold mt-3") }}
+            {{ form.senha(class="border rounded-md border-gray-300 mt-1 px-3 py-2 focus:border-orange-500 focus:ring-2 focus:ring-orange-300") }}
+
+            
+            {% if erro %}
+                <div class="text-red-500 text-center mt-3 mb-3 font-medium">{{ erro }}</div>
+            {% endif %}
+
+            
+            {{ form.submit(class="bg-orange-600 text-white font-bold text-lg mt-6 rounded-md py-2 hover:bg-orange-700 cursor-pointer transition duration-300") }}
+        </form>
+
+        
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Não possui uma conta?
+            <a href="{{ url_for('registeruser') }}" class="text-orange-600 font-semibold hover:underline">
+                Registre-se aqui
+            </a>
+        </p>
+    </section>
+</div>
+{% endblock %}
